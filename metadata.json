@@ -1,0 +1,5 @@
+{
+  "name": "Informato App",
+  "description": "A comprehensive management system for a printing shop (Gráfica), featuring order management, Kanban production tracking, internal chat, and financial dashboards.",
+  "requestFramePermissions": []
+}
