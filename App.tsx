@@ -5,7 +5,6 @@ import { Layout } from './components/Layout';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { Orders } from './pages/Orders';
-import { Kanban } from './pages/Kanban';
 import { Chat } from './pages/Chat';
 import { Media } from './pages/Media';
 import { ClientPortal } from './pages/ClientPortal';
@@ -14,6 +13,8 @@ import { ProductionAtila } from './pages/ProductionAtila';
 import { ProductionDudu } from './pages/ProductionDudu';
 import { Organization } from './pages/Organization';
 import { Finance } from './pages/Finance';
+import { Comunicacao } from './pages/Comunicacao';
+import { Sublimacao } from './pages/Sublimacao';
 import { Loader2 } from 'lucide-react';
 
 const MainApp: React.FC = () => {
@@ -34,8 +35,7 @@ const MainApp: React.FC = () => {
               <div className="w-16 h-16 bg-brand-600 rounded-2xl flex items-center justify-center mb-6 shadow-2xl animate-bounce">
                   <span className="text-3xl font-black">I</span>
               </div>
-              <Loader2 className="animate-spin text-brand-600 mb-4" size={32} />
-              <p className="text-zinc-500 font-bold tracking-widest uppercase text-xs">Informato App</p>
+              <p className="text-zinc-500 font-bold tracking-widest uppercase text-xs mt-4">Informato App</p>
           </div>
       );
   }
@@ -56,9 +56,10 @@ const MainApp: React.FC = () => {
       case 'organization': return <Organization />;
       case 'finance': return <Finance />;
       case 'orders': return <Orders />;
-      case 'kanban': return <Kanban />;
       case 'chat': return <Chat />;
       case 'media': return <Media />;
+      case 'comunicacao': return <Comunicacao />;
+      case 'sublimacao': return <Sublimacao />;
       default: return <Dashboard />;
     }
   };

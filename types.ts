@@ -1,7 +1,9 @@
 
 export type Role = 'admin' | 'atendimento' | 'design' | 'production_atila' | 'production_dudu';
 
-export type OrderStatus = 'art_creation' | 'waiting_payment' | 'production' | 'ready' | 'pending';
+export type OrderStatus = 'art_creation' | 'waiting_payment' | 'waiting_production' | 'production' | 'ready' | 'pending';
+
+export type AppTheme = 'dark' | 'light' | 'brand';
 
 export interface UserPermissions {
   canDeleteOrders: boolean;
@@ -52,6 +54,8 @@ export interface Order {
   status: OrderStatus;
   createdAt: string;
   deadline: string;
+  deadlineTime?: string; // Novo: Horário do prazo
+  isUrgent?: boolean;    // Novo: Flag de urgência
   attachments: Attachment[];
   history: OrderHistory[];
   chatId: string;
@@ -72,37 +76,20 @@ export interface ChatMessage {
   isSystem?: boolean;
 }
 
-export interface Notification {
-  id: string;
-  orderId: string;
-  clientName: string;
-  type: 'approaching' | 'overdue';
-  message: string;
-  timestamp: string;
-}
-
-export interface Receipt {
-  id: string;
-  url: string; // Base64
-  fileName: string;
-  createdAt: string;
-  month: string; // YYYY-MM
-  day: string; // YYYY-MM-DD
-  uploaderName: string;
-  orderId?: string; 
-}
-
 export interface Task {
   id: string;
   userId: string;
   text: string;
   done: boolean;
-  createdAt?: string;
+  priority: 'low' | 'medium' | 'high';
 }
 
 export interface Note {
+  id: string;
   userId: string;
+  title: string;
   content: string;
+  date: string; // YYYY-MM-DD
   updatedAt?: string;
 }
 
@@ -110,4 +97,16 @@ export interface DashboardStats {
   totalOrders: number;
   ordersByStatus: Record<string, number>;
   ordersThisMonth: number;
+}
+
+// Fixed: Added Receipt interface to define the structure of financial proof of payment
+export interface Receipt {
+  id: string;
+  url: string;
+  fileName: string;
+  createdAt: string;
+  month: string;
+  day: string;
+  uploaderName: string;
+  orderId?: string;
 }
